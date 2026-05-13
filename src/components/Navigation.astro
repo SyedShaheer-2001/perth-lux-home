@@ -1,0 +1,49 @@
+---
+import { Sun, Moon } from '@lucide/astro';
+---
+
+<header class="fixed top-0 left-0 w-full z-50 py-6 px-6 md:px-12 transition-colors duration-300">
+  <nav class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- Custom SVG Logo -->
+    <a href="/" class="group flex items-center gap-4" aria-label="Perth Luxe Home">
+      <svg width="52" height="52" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-brand-gold">
+        <path d="M20 2L24.5 15.5H38L27 24L31.5 37.5L20 29L8.5 37.5L13 24L2 15.5H15.5L20 2Z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M20 8V32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M12 20H28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="font-display text-2xl tracking-widest uppercase hidden sm:block">Perth Luxe</span>
+    </a>
+
+    <div class="flex items-center gap-8">
+      <ul class="hidden md:flex items-center gap-8 text-[14px] uppercase tracking-[0.15em] font-medium">
+        <li><a href="#experience" class="hover:text-brand-gold transition-colors">Experience</a></li>
+        <li><a href="#gallery" class="hover:text-brand-gold transition-colors">Gallery</a></li>
+        <li><a href="#about" class="hover:text-brand-gold transition-colors">About</a></li>
+        <li><a href="#connect" class="hover:text-brand-gold transition-colors">Connect</a></li>
+      </ul>
+
+      <button 
+        id="theme-toggle" 
+        class="p-2 rounded-full hover:bg-white/5 transition-colors text-[var(--text-primary)]"
+        aria-label="Toggle Theme"
+      >
+        <div class="sun-icon hidden dark:block">
+          <Sun size={20} />
+        </div>
+        <div class="moon-icon block dark:hidden">
+          <Moon size={20} />
+        </div>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const themeToggle = document.getElementById('theme-toggle');
+  
+  themeToggle?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    const newTheme = isDark ? 'dark' : 'light';
+    localStorage.setItem('theme', newTheme);
+  });
+</script>

@@ -1,0 +1,37 @@
+---
+import { Home, Camera, Compass, MessageSquare, Sun, Moon } from '@lucide/astro';
+---
+
+<div class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] w-max max-w-[90vw]">
+  <nav class="bg-black/60 dark:bg-white/10 backdrop-blur-2xl px-8 py-4 flex items-center gap-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 rounded-full">
+    <a href="/" class="transition-transform hover:scale-110 active:scale-95" aria-label="Home">
+      <img src="/images/logo-golden.svg" alt="Perth Luxe Logo" class="h-8 w-auto brightness-110" />
+    </a>
+    <a href="#experience" class="text-[var(--text-primary)] hover:text-brand-gold transition-colors" aria-label="Experience">
+      <Camera size={20} strokeWidth={1.5} />
+    </a>
+    <a href="#about" class="text-[var(--text-primary)] hover:text-brand-gold transition-colors" aria-label="About">
+      <Compass size={20} strokeWidth={1.5} />
+    </a>
+    
+    <div class="w-px h-6 bg-white/20 mx-2"></div>
+    
+    <a href="#connect" class="bg-brand-gold text-black px-6 py-2 text-[10px] uppercase font-black tracking-[0.2em] hover:bg-white transition-all rounded-full">
+      Connect
+    </a>
+
+    <button id="theme-toggle-floating" class="p-2 text-[var(--text-primary)] hover:text-brand-gold transition-colors" aria-label="Toggle Theme">
+      <Sun size={18} strokeWidth={1.5} class="hidden dark:block" />
+      <Moon size={18} strokeWidth={1.5} class="block dark:hidden" />
+    </button>
+  </nav>
+</div>
+
+<script>
+  const themeToggle = document.getElementById('theme-toggle-floating');
+  
+  themeToggle?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  });
+</script>

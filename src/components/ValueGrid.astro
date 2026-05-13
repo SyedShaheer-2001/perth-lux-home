@@ -1,0 +1,53 @@
+---
+import { Sparkles, ShieldCheck, Globe, Clock } from '@lucide/astro';
+---
+
+<section id="about" class="py-24 md:py-40 px-6 md:px-12 bg-[#1a1d21]">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col lg:flex-row gap-16 items-start">
+      <div class="lg:w-1/3 reveal">
+        <h2 class="text-4xl md:text-5xl mb-8 leading-tight">
+          Why Discerning <br />
+          Clients <span class="italic text-brand-gold">Choose Us.</span>
+        </h2>
+        <p class="text-[var(--text-secondary)] text-lg max-w-sm">
+          A commitment to excellence that extends beyond the surface. We provide more than a service; we provide a sanctuary.
+        </p>
+      </div>
+
+      <div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-y-16 gap-x-12">
+        <div class="reveal" style="transition-delay: 0.1s;">
+          <Sparkles class="text-brand-gold mb-6" size={32} strokeWidth={1} />
+          <h3 class="text-2xl mb-4 font-display uppercase tracking-widest text-[18px]">Absolute Discretion</h3>
+          <p class="text-[var(--text-secondary)] leading-relaxed">
+            Your privacy is our highest priority. We maintain a fortress of confidentiality around every client and every engagement.
+          </p>
+        </div>
+
+        <div class="reveal md:mt-12" style="transition-delay: 0.2s;">
+          <ShieldCheck class="text-brand-gold mb-6" size={32} strokeWidth={1} />
+          <h3 class="text-2xl mb-4 font-display uppercase tracking-widest text-[18px]">Security & Trust</h3>
+          <p class="text-[var(--text-secondary)] leading-relaxed">
+            Vetted, professional, and reliable. Our reputation is built on years of unwavering integrity within the high-end social sphere.
+          </p>
+        </div>
+
+        <div class="reveal" style="transition-delay: 0.3s;">
+          <Globe class="text-brand-gold mb-6" size={32} strokeWidth={1} />
+          <h3 class="text-2xl mb-4 font-display uppercase tracking-widest text-[18px]">Global Perspective</h3>
+          <p class="text-[var(--text-secondary)] leading-relaxed">
+            Travel-ready and culturally fluent. We bridge the gap between continents with ease and sophistication.
+          </p>
+        </div>
+
+        <div class="reveal md:mt-12" style="transition-delay: 0.4s;">
+          <Clock class="text-brand-gold mb-6" size={32} strokeWidth={1} />
+          <h3 class="text-2xl mb-4 font-display uppercase tracking-widest text-[18px]">Timeless Elegance</h3>
+          <p class="text-[var(--text-secondary)] leading-relaxed">
+            Trends fade, but class is permanent. We embody the classic virtues of hospitality while embracing modern sensibilities.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
