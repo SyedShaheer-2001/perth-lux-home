@@ -1,34 +1,39 @@
 ---
-import { Home, Camera, Compass, MessageSquare, Sun, Moon } from '@lucide/astro';
+import { Sun, Moon } from '@lucide/astro';
 ---
 
-<div class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] w-max max-w-[90vw]">
-  <nav class="bg-black/60 dark:bg-white/10 backdrop-blur-2xl px-8 py-4 flex items-center gap-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 rounded-full">
-    <a href="/" class="transition-transform hover:scale-110 active:scale-95" aria-label="Home">
-      <img src="/images/logo-golden.svg" alt="Perth Luxe Logo" class="h-8 w-auto brightness-110" />
-    </a>
-    <a href="#experience" class="text-[var(--text-primary)] hover:text-brand-gold transition-colors" aria-label="Experience">
-      <Camera size={20} strokeWidth={1.5} />
-    </a>
-    <a href="#about" class="text-[var(--text-primary)] hover:text-brand-gold transition-colors" aria-label="About">
-      <Compass size={20} strokeWidth={1.5} />
-    </a>
-    
-    <div class="w-px h-6 bg-white/20 mx-2"></div>
-    
-    <a href="#connect" class="bg-brand-gold text-black px-6 py-2 text-[10px] uppercase font-black tracking-[0.2em] hover:bg-white transition-all rounded-full">
-      Connect
+<header class="fixed top-0 left-0 right-0 z-[100] bg-black/80 dark:bg-black/90 backdrop-blur-md border-b border-white/5 px-6 md:px-12 py-4">
+  <div class="max-w-screen-2xl mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="transition-transform hover:scale-105 active:scale-95 flex items-center gap-4" aria-label="Home">
+      <img src="/images/logo-golden.svg" alt="Perth Luxe Logo" class="h-12 md:h-16 w-auto brightness-110" />
     </a>
 
-    <button id="theme-toggle-floating" class="p-2 text-[var(--text-primary)] hover:text-brand-gold transition-colors" aria-label="Toggle Theme">
-      <Sun size={18} strokeWidth={1.5} class="hidden dark:block" />
-      <Moon size={18} strokeWidth={1.5} class="block dark:hidden" />
-    </button>
-  </nav>
-</div>
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-12">
+      <a href="#experience" class="text-[11px] uppercase tracking-[0.4em] text-white/70 hover:text-brand-gold transition-colors font-bold">Experience</a>
+      <a href="#gallery" class="text-[11px] uppercase tracking-[0.4em] text-white/70 hover:text-brand-gold transition-colors font-bold">Curation</a>
+      <a href="#about" class="text-[11px] uppercase tracking-[0.4em] text-white/70 hover:text-brand-gold transition-colors font-bold">About</a>
+      <a href="#connect" class="text-[11px] uppercase tracking-[0.4em] text-brand-gold hover:text-white transition-colors font-bold border border-brand-gold/30 px-6 py-2 rounded-sm">Connect</a>
+    </nav>
+
+    <!-- Controls -->
+    <div class="flex items-center gap-4">
+      <button id="theme-toggle-header" class="p-2 text-white/50 hover:text-brand-gold transition-colors" aria-label="Toggle Theme">
+        <Sun size={18} strokeWidth={1.5} class="hidden dark:block" />
+        <Moon size={18} strokeWidth={1.5} class="block dark:hidden" />
+      </button>
+      
+      <!-- Mobile Menu Toggle (Simplified) -->
+      <button class="md:hidden text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </div>
+</header>
 
 <script>
-  const themeToggle = document.getElementById('theme-toggle-floating');
+  const themeToggle = document.getElementById('theme-toggle-header');
   
   themeToggle?.addEventListener('click', () => {
     const isDark = document.documentElement.classList.toggle('dark');
